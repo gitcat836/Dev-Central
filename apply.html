@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apply — Dev Central</title><meta name="description" content="Join the Dev Central team as a Developer, Tester, Promoter or Editor."><link rel="stylesheet" href="css/style.css"><link rel="icon" href="logo.png"><noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript></head><body>
+<div class="bg-glow"></div><div class="grid-overlay"></div>
+<nav class="nav"><div class="nav-in">
+<a class="brand" href="index.html"><img src="logo.png" alt="Dev Central"><span class="brand-t"><b>Dev <span>Central</span></b><small>DISCORD</small></span></a>
+<button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="payment.html">Pricing</a>
+<a href="showcase.html">Showcase</a>
+<a href="giveaways.html">Giveaways</a>
+<a href="apply.html" class="on">Apply</a>
+<a href="contact.html">Contact</a>
+<a href="https://discord.gg/UvCXbSAQbb" class="nav-join discordLink"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.64-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42z"/></svg><span>Join Discord</span></a>
+</div></div></nav>
+<header class="page-hero wrap">
+<div class="crumb">~/ <b>apply</b> / join-team</div>
+<h1>Build with us.</h1>
+<p>Dev Central runs on a small, sharp team. Apply as a Developer, Tester, Promoter or Editor.</p>
+<div class="tabs">
+<button class="tab on" data-tab="role" data-key="developer" onclick="switchRole('developer')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Developer</button>
+<button class="tab" data-tab="role" data-key="tester" onclick="switchRole('tester')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Tester</button>
+<button class="tab" data-tab="role" data-key="promoter" onclick="switchRole('promoter')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Promoter</button>
+<button class="tab" data-tab="role" data-key="editor" onclick="switchRole('editor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4z"/></svg>Editor</button>
+</div>
+</header>
+<main class="wrap">
+<div data-pane="role" data-key="developer">
+<div class="sec-head center"><div class="kicker">Role: Developer</div><h2>Ship code for real clients</h2><p>Python, Java, C#, Lua, JS — whatever the order needs. You'll take commissions from review to delivery.</p></div>
+<form class="box" id="applyForm">
+<label for="aUser">Username / name <span style="color:var(--gold)">*</span></label><input id="aUser" placeholder="What we call you" required>
+<label for="aDiscord">Discord username <span style="color:var(--gold)">*</span></label><input id="aDiscord" placeholder="e.g. devcentral_user" required>
+<label for="aAge">Age range</label><select id="aAge"><option>Under 15</option><option>15–17</option><option selected>18–21</option><option>22+</option></select>
+<label for="aExp">Experience</label><textarea id="aExp" placeholder="How long have you been coding? What have you shipped?"></textarea>
+<label for="aSkills">Skills / languages</label><input id="aSkills" placeholder="Python, Java, C#, Lua, JS, APIs...">
+<label for="aPort">Portfolio / GitHub</label><input id="aPort" placeholder="Link to past work (optional)">
+<label for="aWhy">Why Dev Central?</label><textarea id="aWhy" placeholder="Tell us what you'd bring to the team."></textarea>
+<label for="aAvail">Availability</label><select id="aAvail"><option>Part-time (few hours/day)</option><option>Most days</option><option selected>Full-time / very flexible</option></select>
+<div class="check"><input type="checkbox" id="aIn"><label for="aIn" style="margin:0">I'm already in the Dev Central Discord. <span style="color:var(--dim);font-weight:400">(Required — join first via the Contact page.)</span></label></div>
+<div class="check"><input type="checkbox" id="aTerms"><label for="aTerms" style="margin:0">I agree to the <a href="tos.html">Terms of Service</a> &amp; <a href="privacy.html">Privacy Policy</a>. <span style="color:var(--dim);font-weight:400">(Required)</span></label></div>
+<div class="alert" id="aAlert"></div>
+<button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Submit developer application</button>
+</form>
+</div>
+<div data-pane="role" data-key="tester" style="display:none">
+<div class="sec-head center"><div class="kicker">Role: Tester</div><h2>Break it before players do</h2><p>No coding required — just sharp eyes and a Discord account.</p></div>
+<form class="box" id="applyForm2">
+<label for="bUser">Username / name <span style="color:var(--gold)">*</span></label><input id="bUser" placeholder="What we call you" required>
+<label for="bDiscord">Discord username <span style="color:var(--gold)">*</span></label><input id="bDiscord" placeholder="e.g. devcentral_user" required>
+<label for="bAge">Age range</label><select id="bAge"><option>Under 15</option><option>15–17</option><option selected>18–21</option><option>22+</option></select>
+<label for="bExp">Testing experience</label><textarea id="bExp" placeholder="Have you tested games/bots before? What did you catch?"></textarea>
+<label for="bSkills">Platforms you test on</label><input id="bSkills" placeholder="PC, mobile, console, emulators...">
+<label for="bWhy">Why Dev Central?</label><textarea id="bWhy" placeholder="What makes you a good tester?"></textarea>
+<label for="bAvail">Availability</label><select id="bAvail"><option>Part-time (few hours/day)</option><option selected>Most days</option><option>Full-time / very flexible</option></select>
+<div class="check"><input type="checkbox" id="bIn"><label for="bIn" style="margin:0">I'm already in the Dev Central Discord. <span style="color:var(--dim);font-weight:400">(Required — join first via the Contact page.)</span></label></div>
+<div class="check"><input type="checkbox" id="bTerms"><label for="bTerms" style="margin:0">I agree to the <a href="tos.html">Terms of Service</a> &amp; <a href="privacy.html">Privacy Policy</a>. <span style="color:var(--dim);font-weight:400">(Required)</span></label></div>
+<div class="alert" id="aAlert2"></div>
+<button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Submit tester application</button>
+</form>
+</div>
+<div data-pane="role" data-key="promoter" style="display:none">
+<div class="sec-head center"><div class="kicker">Role: Promoter</div><h2>Get Dev Central seen</h2><p>Growth, outreach and content. You'll bring players in and keep the community active.</p></div>
+<form class="box" id="applyForm3">
+<label for="pUser">Username / name <span style="color:var(--gold)">*</span></label><input id="pUser" placeholder="What we call you" required>
+<label for="pDiscord">Discord username <span style="color:var(--gold)">*</span></label><input id="pDiscord" placeholder="e.g. devcentral_user" required>
+<label for="pAge">Age range</label><select id="pAge"><option>Under 15</option><option>15–17</option><option selected>18–21</option><option>22+</option></select>
+<label for="pExp">Promotion experience</label><textarea id="pExp" placeholder="What have you grown or promoted before? What results did you get?"></textarea>
+<label for="pSkills">Where you promote</label><input id="pSkills" placeholder="TikTok, YouTube, Discord servers, Reddit, X...">
+<label for="pPort">Examples / links</label><input id="pPort" placeholder="Links to accounts, campaigns or past work (optional)">
+<label for="pWhy">Why Dev Central?</label><textarea id="pWhy" placeholder="Tell us how you'd get Dev Central in front of the right people."></textarea>
+<label for="pAvail">Availability</label><select id="pAvail"><option>Part-time (few hours/day)</option><option selected>Most days</option><option>Full-time / very flexible</option></select>
+<div class="check"><input type="checkbox" id="pIn"><label for="pIn" style="margin:0">I'm already in the Dev Central Discord. <span style="color:var(--dim);font-weight:400">(Required — join first via the Contact page.)</span></label></div>
+<div class="check"><input type="checkbox" id="pTerms"><label for="pTerms" style="margin:0">I agree to the <a href="tos.html">Terms of Service</a> &amp; <a href="privacy.html">Privacy Policy</a>. <span style="color:var(--dim);font-weight:400">(Required)</span></label></div>
+<div class="alert" id="pAlert"></div>
+<button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Submit promoter application</button>
+</form>
+</div>
+<div data-pane="role" data-key="editor" style="display:none">
+<div class="sec-head center"><div class="kicker">Role: Editor</div><h2>Make the work look sharp</h2><p>Cut clips, build showcases and polish content for the site, Discord and socials.</p></div>
+<form class="box" id="applyForm4">
+<label for="eUser">Username / name <span style="color:var(--gold)">*</span></label><input id="eUser" placeholder="What we call you" required>
+<label for="eDiscord">Discord username <span style="color:var(--gold)">*</span></label><input id="eDiscord" placeholder="e.g. devcentral_user" required>
+<label for="eAge">Age range</label><select id="eAge"><option>Under 15</option><option>15–17</option><option selected>18–21</option><option>22+</option></select>
+<label for="eExp">Editing experience</label><textarea id="eExp" placeholder="What have you edited before? Gameplay montages, trailers, shorts?"></textarea>
+<label for="eSkills">Tools you use</label><input id="eSkills" placeholder="Premiere Pro, After Effects, DaVinci Resolve...">
+<label for="ePort">Showreel / examples</label><input id="ePort" placeholder="Link to your best edits (optional)">
+<label for="eWhy">Why Dev Central?</label><textarea id="eWhy" placeholder="Tell us what you'd bring to our showcases and socials."></textarea>
+<label for="eAvail">Availability</label><select id="eAvail"><option>Part-time (few hours/day)</option><option selected>Most days</option><option>Full-time / very flexible</option></select>
+<div class="check"><input type="checkbox" id="eIn"><label for="eIn" style="margin:0">I'm already in the Dev Central Discord. <span style="color:var(--dim);font-weight:400">(Required — join first via the Contact page.)</span></label></div>
+<div class="check"><input type="checkbox" id="eTerms"><label for="eTerms" style="margin:0">I agree to the <a href="tos.html">Terms of Service</a> &amp; <a href="privacy.html">Privacy Policy</a>. <span style="color:var(--dim);font-weight:400">(Required)</span></label></div>
+<div class="alert" id="eAlert"></div>
+<button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Submit editor application</button>
+</form>
+</div>
+</main>
+<footer>
+<div class="foot">
+<div>
+<a class="brand" href="index.html" style="margin-bottom:12px"><img src="logo.png" alt="Dev Central"><span><small>Est. 2025</small><b>Dev <span>Central</span></b></span></a>
+<p>Custom code for game communities — Minecraft, Terraria, Subnautica, Roblox, Discord. Reviewed, tested, delivered — since 2025.</p>
+<div class="socials"><a href="https://discord.gg/UvCXbSAQbb" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1 .25 .2 .37 .29a.08 .08 0 0 1 -.01 .13c -.6 .35 -1.22 .64 -1.87 .89a .08 .08 0 0 0 -.04 .11c .36 .7 .77 1.36 1.22 1.99a .08 .08 0 0 0 .09 .03a 19.84 19.84 0 0 0 6 -3.03 .08 .08 0 0 0 .03 -.05 c .5 -5.18 -.84 -9.68 -3.55 -13.66 a .06 .06 0 0 0 -.03 -.03 z M8.02 15.33 c -1.18 0 -2.16 -1.08 -2.16 -2.42 s .95 -2.42 2.16 -2.42 2.18 1.09 2.16 2.42 c 0 1.34 -.95 2.42 -2.16 2.42 z m 7.97 0 c -1.18 0 -2.15 -1.08 -2.15 -2.42 s .95 -2.42 2.15 -2.42 2.18 1.09 2.16 2.42 c 0 1.34 -.95 2.42 -2.16 2.42 z"/></svg></a><a href="https://www.tiktok.com/@dev.central?_r=1&amp;_t=ZN-9Agbab8KpR0" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="mailto:Devcentral10@hotmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></div></div>
+<div><h5>Shop</h5><a href="payment.html">Pricing &amp; pay</a><a href="showcase.html">Showcase</a><a href="payment.html#invites">Invites &amp; boosts</a><a href="giveaways.html">Giveaways</a></div>
+<div><h5>Company</h5><a href="index.html#team">Our team</a><a href="apply.html">Work with us</a><a href="contact.html">Contact</a><a href="login.html" class="btn btn-sm" style="margin-left:6px">Login / Sign up</a><a href="mailto:Devcentral10@hotmail.com">Devcentral10@hotmail.com</a></div>
+<div><h5>Quick links</h5><a href="payment.html">Pricing &amp; pay</a><a href="contact.html">Request a quote</a><a href="tos.html#order-process">How orders work</a></div>
+<div><h5>Legal</h5><a href="tos.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refund Policy</a></div>
+</div>
+<div class="copy"><span>© <span id="yr">2026</span> Dev Central. Est. 2025.</span><span>Built in the terminal, delivered to your server.</span></div>
+</footer>
+<script src="js/main.js"></script>

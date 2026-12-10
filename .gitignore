@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Local data and account records; production stores these on its persistent disk.
+users.json
+sessions.json
+orders.json
+checkouts.json
+applications.json
+messages.json
+giveaways.json
+giveaway-history.json
+promos.json

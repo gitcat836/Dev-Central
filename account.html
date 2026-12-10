@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account — Dev Central</title><meta name="description" content="Manage your Dev Central account, orders, cart and settings."><link rel="stylesheet" href="css/style.css"><link rel="icon" href="logo.png"><noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript></head><body>
+<div class="bg-glow"></div><div class="grid-overlay"></div>
+<nav class="nav"><div class="nav-in">
+<a class="brand" href="index.html"><img src="logo.png" alt="Dev Central"><span class="brand-t"><b>Dev <span>Central</span></b><small>DISCORD</small></span></a>
+<button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="payment.html">Pricing</a>
+<a href="showcase.html">Showcase</a>
+<a href="giveaways.html">Giveaways</a>
+<a href="apply.html">Apply</a>
+<a href="contact.html">Contact</a>
+<a href="https://discord.gg/UvCXbSAQbb" class="nav-join discordLink"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.64-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42z"/></svg><span>Join Discord</span></a>
+</div></div></nav>
+
+<main class="wrap" style="max-width:760px;margin:50px auto;">
+<div class="crumb">~/ account</div>
+<h2 style="font-size:2rem;margin-bottom:8px">Your account.</h2>
+<p style="color:var(--mut);margin-bottom:28px">Orders, giveaways, cart, checkout and settings — all in one place.</p>
+
+<div id="accNone" class="box" style="display:none;text-align:center">
+<h3 style="margin-bottom:8px">You're not signed in.</h3>
+<p style="color:var(--mut);margin-bottom:18px">Log in or create an account to manage orders, cart and builds.</p>
+<a href="login.html?next=account.html" class="btn btn-gold">Login / Sign up</a>
+</div>
+
+<div id="accBody" style="display:none">
+<div class="box">
+<div class="crumb">~/ profile</div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span class="nav-av avatar-lg" id="accAvatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span>
+<div>
+<h3 id="accName" style="margin:0 0 3px">—</h3>
+<p style="margin:0;color:var(--mut);font-size:.86rem"><span id="accDiscord">@—</span> &middot; <span id="accEmail">—</span></p>
+<p style="margin:2px 0 0;color:var(--dim);font-size:.76rem">member since <span id="accSince">—</span></p>
+</div>
+</div>
+</div>
+
+<div class="dash-grid" style="margin-top:16px">
+<a class="dash-card" href="orders.html"><div class="dash-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M3 7.5V16l9 4.5 9-4.5V7.5"/><path d="M12 12v8.5"/></svg></div><b>Orders</b><small>Track your commissions and receipts.</small></a>
+<a class="dash-card" href="cart.html"><div class="dash-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h2.2l2.6 12.3A2 2 0 0 0 8.76 17h9.9a2 2 0 0 0 1.96-1.6L22 7H5.4"/></svg></div><b>Cart</b><small>Builds waiting for checkout.</small><span class="nav-cart-badge" data-cart-badge style="display:none">0</span></a>
+<a class="dash-card" href="checkout.html"><div class="dash-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><b>Checkout</b><small>Pay securely with Stripe.</small></a>
+<a class="dash-card" href="my-giveaways.html"><div class="dash-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></div><b>Giveaways</b><small>Entries, wins and claim receipts.</small></a>
+<a class="dash-card" href="settings.html"><div class="dash-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.52.57.9 1.11 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></div><b>Settings</b><small>Password, email and profile picture.</small></a>
+</div>
+</div>
+</main></main>
+
+<footer>
+<div class="foot">
+<div>
+<a class="brand" href="index.html" style="margin-bottom:12px"><img src="logo.png" alt="Dev Central"><span><small>Est. 2025</small><b>Dev <span>Central</span></b></span></a>
+<p>Custom code for game communities — Minecraft, Terraria, Subnautica, Roblox, Discord. Reviewed, tested, delivered — since 2025.</p>
+<div class="socials"><a href="https://discord.gg/UvCXbSAQbb" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1 .25 .2 .37 .29a.08 .08 0 0 1 -.01 .13c -.6 .35 -1.22 .64 -1.87 .89a .08 .08 0 0 0 -.04 .11c .36 .7 .77 1.36 1.22 1.99a .08 .08 0 0 0 .09 .03a 19.84 19.84 0 0 0 6 -3.03 .08 .08 0 0 0 .03 -.05 c .5 -5.18 -.84 -9.68 -3.55 -13.66 a .06 .06 0 0 0 -.03 -.03 z M8.02 15.33 c -1.18 0 -2.16 -1.08 -2.16 -2.42 s .95 -2.42 2.16 -2.42 2.18 1.09 2.16 2.42 c 0 1.34 -.95 2.42 -2.16 2.42 z m 7.97 0 c -1.18 0 -2.15 -1.08 -2.15 -2.42 s .95 -2.42 2.15 -2.42 2.18 1.09 2.16 2.42 c 0 1.34 -.95 2.42 -2.16 2.42 z"/></svg></a><a href="https://www.tiktok.com/@dev.central?_r=1&amp;_t=ZN-9Agbab8KpR0" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="mailto:Devcentral10@hotmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></div></div>
+<div><h5>Shop</h5><a href="payment.html">Pricing &amp; pay</a><a href="showcase.html">Showcase</a><a href="payment.html#invites">Invites &amp; boosts</a><a href="giveaways.html">Giveaways</a></div>
+<div><h5>Company</h5><a href="index.html#team">Our team</a><a href="apply.html">Work with us</a><a href="contact.html">Contact</a><a href="account.html" class="btn btn-sm" style="margin-left:6px">Account</a><a href="mailto:Devcentral10@hotmail.com">Devcentral10@hotmail.com</a></div>
+<div><h5>Quick links</h5><a href="payment.html">Pricing &amp; pay</a><a href="contact.html">Request a quote</a><a href="tos.html#order-process">How orders work</a></div>
+<div><h5>Legal</h5><a href="tos.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refund Policy</a></div>
+</div>
+<div class="copy"><span>© <span id="yr">2026</span> Dev Central. Est. 2025.</span><span>Built in the terminal, delivered to your server.</span></div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>
