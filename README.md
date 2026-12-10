@@ -1,97 +1,97 @@
-# Dev Central Website — Setup Guide
+# Dev Central
 
-## 1. What I built for you
-- `index.html` — Home: hero, how it works, pricing preview, features, FAQ, Discord CTA, footer
-- `payment.html` — Pricing (Starter / Mainstyle / Premium / Boost) + Stripe Checkout + pay with invites/boosts via Discord
-- `contact.html` — Contact box that auto-emails `Devcentral10@hotmail.com`
-- `apply.html` — Applications: Developer + Tester (must be in Discord). Promoter = Coming Soon placeholder
-- `css/style.css` — Full dark dev theme matching your DC logo
-- `js/main.js` — Navbar, animations, Stripe frontend, forms
-- `server.js` — Backend: Stripe + contact email sender
-- `.env.example` — Keys you need to fill in
+Hey! This is my project: **Dev Central**, a website where people can learn about my development services, request work, pay for orders, and get in touch. This repository contains the website and its Node.js backend.
 
-## 2. Run it locally
+The source is public on [GitHub](https://github.com/gitcat836/Dev-Central). GitHub stores the code; the site itself needs to be deployed to a web host to be available online.
+
+## What’s in the project
+
+- **Service website:** home, pricing and checkout, showcase, contact, and application pages.
+- **Customer features:** accounts, a cart, order history, receipts, and giveaway pages.
+- **Staff tools:** review orders, accounts, contact messages, applications, and giveaways.
+- **Policies:** Terms of Service, Privacy Policy, and Refund Policy.
+- **Frontend:** HTML pages, shared styles in `css/style.css`, and browser code in `public/js/`.
+- **Backend:** `server.js` runs the Express API, account sessions, Stripe checkout and webhooks, contact/application handling, and staff API.
+- **Build and hosting:** Vite configuration in `vite.config.mjs`, npm scripts in `package.json`, and a Render Blueprint in `render.yaml`.
+
+The server stores accounts, orders, messages, and other records as JSON files. On Render, those files belong on the persistent disk; they are not included in this repository.
+
+## Run it on your computer
+
+You need Node.js **22.12 or newer** and npm.
+
 ```powershell
-cd "c:\Users\ayesh\Documents\Coding\Big Projects\Dev Central\Website"
-npm install
-# copy env
-copy .env.example .env
-# edit .env with your keys (see below)
+npm ci
+Copy-Item .env.example .env
+```
+
+Edit `.env` before using the features that need credentials. Replace `STAFF_PW` with a strong, unique password. Keep `.env` private: it contains credentials and is excluded from Git.
+
+For development, start the backend and Vite frontend together:
+
+```powershell
+npm run dev
+```
+
+Open the local address Vite prints (normally `http://localhost:5173`). The Vite development server forwards `/api` requests to the backend on port `3000`.
+
+To try the same built app that runs in production:
+
+```powershell
+npm run build
 npm start
 ```
-Then open http://localhost:3000
 
-## 3. Stripe setup (for real payments)
-1. Create account at https://stripe.com
-2. Get a test `STRIPE_SECRET_KEY` from Developers > API keys and put it in `.env` locally or the hosting provider's environment settings. Never put the secret key in browser JavaScript or commit it to Git. This checkout flow creates sessions on the server; it does not currently use a publishable key in the frontend.
-3. In `server.js` the available builds and amounts are listed in `PRICE_MAP`:
-   - Starter £3-£5, Mainstyle £8-£12, Premium £15-£25
-   - You can change exact amounts in `server.js` -> PRICE_MAP
-4. After deployment, create a Stripe webhook for `https://YOUR-DOMAIN/api/stripe/webhook` and subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, and `checkout.session.async_payment_failed`. Put the endpoint's signing secret (`whsec_...`) in `STRIPE_WEBHOOK_SECRET`.
-5. Test a complete checkout and verify the resulting order appears in the account and Staff panel. Only switch to a live `sk_live_` key after test payments and webhook delivery work.
+Then open `http://localhost:3000`.
 
-Without keys, the site still works — it will show a friendly error + fallback to Discord payment.
+## Publish the site with Render
 
-## 4. Contact box email setup (auto-email to Devcentral10@hotmail.com)
-This uses Gmail/Hotmail via Nodemailer. Easiest: use a Gmail App Password.
+The GitHub repository is already published, but that alone does not run the website. This app needs a continuously running Node.js server and persistent writable storage, so the included Render Blueprint is the intended deployment. It creates a paid Starter web service and a 1 GB persistent disk mounted at `/var/data`.
 
-In `.env`:
-```
-CONTACT_TO_EMAIL=Devcentral10@hotmail.com
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your.email@gmail.com
-SMTP_PASS=your-app-password
-```
-Or for Hotmail/Outlook:
-```
-SMTP_HOST=smtp-mail.outlook.com
-SMTP_PORT=587
-SMTP_USER=Devcentral10@hotmail.com
-SMTP_PASS=your-password
-```
-If you don't set SMTP yet, messages will still save to `messages.json` and show success, so you won't lose anything.
+1. Sign in to Render and create a **Blueprint** from `gitcat836/Dev-Central`. Render reads `render.yaml` from the repository root.
+2. Set the environment values listed below in Render. For the first deployment, `SITE_URL` can be the HTTPS URL Render assigns to the service.
+3. Deploy and wait for the build to finish. The Blueprint runs `npm ci`, `npm run build`, and `npm start`.
+4. Open the Render URL and test the public pages, account flow, Staff panel, contact form, and checkout before accepting real payments.
+5. Add a custom domain in the Render service settings if you have one. Copy the exact DNS records Render provides into your DNS provider. If Vercel hosts your DNS, keep using it for DNS only; Render still runs the site and API. Update `SITE_URL` to the final HTTPS domain after it is connected.
 
-## 5. Applications — where do they go?
-Right now they save to `applications.json` + try to email you.
-Later tell me:
-- Promoter questions
-- Where to send apps (Discord webhook? Email? Google Sheet?)
-I left a hook in `server.js` -> `/api/apply` where we can add Discord webhook in 2 lines once you give me the webhook URL.
+### Environment values
 
-Requirement enforced: checkbox "I am in the Dev Central Discord" + Discord username required. Form will not submit without it.
+Set secrets in Render’s environment settings, not in source files or GitHub.
 
-## 6. Ideas to fill the site (since it feels empty)
-I already added starters for these — tell me what to expand:
-1. **Showcase / Portfolio** — past code deliveries, before/after
-2. **Reviews** — Discord vouches, star ratings
-3. **How it works** — 1 Request > 2 Review > 3 Pay (invites/money/boost) > 4 Delivery
-4. **FAQ** — how long does it take? refunds? what languages? do you do Roblox/Lua, JS, Python?
-5. **Rules** — no leaking, payment first, etc.
-6. **Team** — who are the devs/testers
-7. **Stats bar** — orders done, members, rating
-8. **Request form** — detailed code request modal (language, deadline, description)
-9. **Status tracker** — pending / in progress / done
-10. **Blog / Tutorials** — free snippets to attract invites
+| Variable | Required for | Notes |
+| --- | --- | --- |
+| `SITE_URL` | Correct checkout redirects and secure production cookies | Use the full public URL, including `https://`, with no trailing slash. |
+| `STAFF_PW` | Staff panel access | Use a long, unique password; do not reuse an account password. |
+| `STRIPE_SECRET_KEY` | Creating Stripe checkouts | Start with a Stripe **test** secret key (`sk_test_...`). Use a live key only after testing. |
+| `STRIPE_WEBHOOK_SECRET` | Recording confirmed Stripe payments | Create the webhook after the site is deployed; see below. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Email notifications | Use credentials for an SMTP mailbox or app password. Email is optional; submissions are still saved for the Staff inbox if email is not configured. |
+| `CONTACT_TO_EMAIL` | Choosing where contact/application notifications are sent | Optional; the server has a default recipient. |
+| `DISCORD_WEBHOOK_URL` | Optional application notifications in Discord | Keep the webhook URL secret. |
+| `DATA_DIR` | Persistent customer and order data | The Render Blueprint sets this to `/var/data`; do not point it at the repository. |
+| `PORT` | Web server port | Render supplies this automatically. |
 
-Tell me your Discord invite link + socials and I'll wire all buttons.
+`STRIPE_PUBLISHABLE_KEY` in `.env.example` is not currently needed by the checkout frontend. Never put a Stripe secret key, SMTP password, staff password, or Discord webhook URL in browser code or commit it to Git.
 
-## 7. Deploy always-on with Render
-This app currently needs a long-running Node server and writable storage. The included `render.yaml` deploys it as a Render web service and mounts a persistent disk at `/var/data`. Keep it to one instance because the app stores data in JSON files.
+### Configure Stripe
 
-1. Put the project in a private GitHub repository. Check `.gitignore` first: do not commit `.env`, account data, sessions, orders, applications, or messages.
-2. In Render, choose **New → Blueprint** and connect the repository. Render reads `render.yaml`; the paid Starter service and persistent disk keep the server running and its data across deploys.
-3. Set `SITE_URL` to the service's HTTPS URL, set a new strong `STAFF_PW`, and add your Stripe and SMTP credentials in Render's environment settings. Start with Stripe test keys.
-   The Staff panel shows recorded orders and the support inbox for contact messages and applications. It does not show whether provider credentials are configured.
-4. Existing local JSON data is **not** copied to the new disk automatically. The disk starts empty. If you need existing accounts, orders, or other records, migrate only the files you want using a secure method; never commit them to Git.
-5. To use your own domain, add it in the Render service settings. You can keep DNS hosted by Vercel: add the exact DNS records Render provides in Vercel's DNS settings, then set `SITE_URL` to your final HTTPS domain. Render serves the site and API; Vercel only manages DNS.
+1. Create a webhook endpoint in Stripe for `https://YOUR-DOMAIN/api/stripe/webhook`.
+2. Subscribe it to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, and `checkout.session.async_payment_failed`.
+3. Copy that endpoint’s signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET` in Render, then redeploy if needed.
+4. Run a complete test-mode checkout and confirm the paid order appears in the customer account and Staff panel.
+5. When ready to take real payments, change to live-mode Stripe credentials and create/configure the matching **live-mode** webhook. Test and live mode have different keys and webhook signing secrets.
 
-The free Render tier is not suitable for this setup because it sleeps and does not provide the persistent disk this JSON-backed app needs. Fully hosting on Vercel would require replacing the file storage with a database and adapting the backend to serverless functions.
+### Email and stored submissions
 
-## 8. Before accepting real orders
-- Replace the general operator description in the legal pages with the correct legal/business identity and jurisdiction details required where you operate.
-- Confirm the Privacy Policy lists the actual hosting, email, payment, and other providers used in production.
-- Have the refund and consumer-facing terms reviewed for the laws that apply to your business and customers.
-- Verify all testimonials, turnaround estimates, revision commitments, giveaway rules, and portfolio permissions.
-- Test Stripe checkout, webhook delivery, email notifications, and refund handling with test transactions.
-- Set up and test backups for the Render persistent disk before storing customer records there.
+Configure the SMTP variables if you want email notifications. Contact messages and applications are also saved on the persistent disk and can be reviewed in the Staff panel, so email is not required for submissions to be retained. Verify that email delivery works with a real test submission before relying on notifications.
+
+## Before launch
+
+- Replace the general operator details in the legal pages with the correct business identity and jurisdiction information. Check that the policies accurately describe the real service and comply with the laws that apply to you.
+- Confirm the Privacy Policy reflects the hosting, payment, email, and other providers actually used.
+- Test account creation/sign-in, order history, checkout, Stripe webhook delivery, the Staff panel, contact messages, applications, and email notifications (if enabled).
+- Keep Stripe in test mode until the full checkout and webhook flow works. Then configure live keys and the live webhook.
+- Confirm `SITE_URL` matches the final HTTPS domain and test the DNS/domain setup.
+- Set up and test backups for the Render persistent disk. Keep the service to one instance: this app uses local JSON files and is not designed for multiple instances.
+- Do not upload `.env`, customer/account JSON files, logs, or local data to GitHub. `.gitignore` excludes these files, but check staged files before publishing.
+
+The free Render tier is not suitable for this setup because it sleeps and does not provide the persistent disk this JSON-backed app needs. Hosting the app fully on Vercel would require replacing file storage with a database and adapting the backend to serverless functions.
