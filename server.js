@@ -2,17 +2,15 @@
 require('dotenv').config();
 
 const path = require('path');
-const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const nodemailer = require('nodemailer');
 const Stripe = require('stripe');
+const { apiStorageMiddleware, readJson, writeJson } = require('./storage');
 
 const PORT = Number(process.env.PORT) || 3000;
 const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
-const DATA_DIR = path.resolve(process.env.DATA_DIR || __dirname);
-fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const stripeKey = String(process.env.STRIPE_SECRET_KEY || '').trim();
 const stripeReady = /^sk_(test|live)_/.test(stripeKey) && !/REPLACE/i.test(stripeKey);
@@ -45,26 +43,6 @@ const PRICE_MAP = {
 
 /* promo code -> percent off (persisted in promos.json) */
 const PROMOS = { LAUNCH10: 10 };
-
-const filePath = name => path.join(DATA_DIR, name);
-function readJson(name, fallback) {
-  try { return JSON.parse(fs.readFileSync(filePath(name), 'utf8')); }
-  catch { return fallback; }
-}
-function writeJson(name, data) {
-  try {
-    fs.writeFileSync(filePath(name), JSON.stringify(data, null, 2));
-    return true;
-  } catch (e) {
-    console.error('[data] could not write ' + name + ':', e.message);
-    return false;
-  }
-}
-const savedPromos = readJson('promos.json', null);
-if (savedPromos && typeof savedPromos === 'object') {
-  Object.keys(PROMOS).forEach(k => delete PROMOS[k]);
-  Object.assign(PROMOS, savedPromos);
-}
 
 /* ---- accounts ---- */
 const USERS_FILE = 'users.json';
@@ -132,9 +110,6 @@ function cleanupExpiredSessions() {
   }
   if (changed) writeJson(SESSIONS_FILE, sessions);
 }
-cleanupExpiredSessions();
-setInterval(cleanupExpiredSessions, 60 * 1000).unref();
-
 const mailReady = !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) &&
   !/your-app-password|youremail@/i.test(process.env.SMTP_USER + process.env.SMTP_PASS);
 const mailer = mailReady ? nodemailer.createTransport({
@@ -207,6 +182,7 @@ function recordPaidCheckout(session) {
 
 const app = express();
 app.use(cors());
+app.use('/api', apiStorageMiddleware);
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), (req, res) => {
   if (!stripe || !stripeWebhookReady) return res.status(503).send('Stripe webhook is not configured.');
 
@@ -238,6 +214,15 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), (req,
   }
 
   res.json({ received: true });
+});
+app.use('/api', (req, res, next) => {
+  cleanupExpiredSessions();
+  const savedPromos = readJson('promos.json', null);
+  if (savedPromos && typeof savedPromos === 'object' && !Array.isArray(savedPromos)) {
+    Object.keys(PROMOS).forEach(k => delete PROMOS[k]);
+    Object.assign(PROMOS, savedPromos);
+  }
+  next();
 });
 app.use(express.json({ limit: '250kb' }));
 app.use((req, res, next) => {
@@ -1022,15 +1007,20 @@ app.post('/api/staff/giveaways/clear-history', (req, res) => {
   res.json({ ok: true, cleared });
 });
 
-settleGiveaways();
-setInterval(() => {
-  try { settleGiveaways(); } catch (e) { console.error('[giveaways]', e.message); }
-}, 60 * 1000).unref();
-
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
-app.listen(PORT, () => {
-  console.log('Dev Central backend: http://localhost:' + PORT);
-  console.log('Stripe: ' + (stripeReady ? 'configured' : 'NOT configured — add STRIPE_SECRET_KEY to .env'));
-  console.log('Email:  ' + (mailReady ? 'configured' : 'NOT configured — contact messages will still save'));
+app.use((error, req, res, next) => {
+  console.error('[server]', error.message);
+  if (res.headersSent) return next(error);
+  res.status(500).json({ error: 'The server could not complete your request.' });
 });
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('Dev Central backend: http://localhost:' + PORT);
+    console.log('Stripe: ' + (stripeReady ? 'configured' : 'NOT configured — add STRIPE_SECRET_KEY to .env'));
+    console.log('Email:  ' + (mailReady ? 'configured' : 'NOT configured — contact messages will still save'));
+  });
+}
+
+module.exports = app;
